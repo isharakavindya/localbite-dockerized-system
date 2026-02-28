@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - LocalBite</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav>
+        <h1>🚀 LocalBite</h1>
+        <div>
+            <a href="#" onclick="showSection('menu-section')" style="color: var(--primary);">🍽️ Menu</a>
+            <a href="#" onclick="showSection('cart-section')">🛒 Cart <span id="cartCount" class="badge badge-pending"
+                    style="margin-left: 5px;">0</span></a>
+            <a href="#" onclick="showSection('orders-section')">📦 My Orders</a>
+            <a href="#" onclick="logout()" class="btn-danger btn-sm"
+                style="border: 1px solid rgba(255,0,0,0.3);">Exit</a>
+        </div>
+    </nav>
+
+    <div class="container mt-2">
+        <div id="alert-box" class="alert text-center"></div>
+
+        <!-- 1. Menu Section -->
+        <div id="menu-section" class="animation-fade">
+            <div class="flex flex-wrap gap-2">
+                <div>
+                    <h2 style="font-size: 2.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                        Live Menu <span
+                            style="display:inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success);"></span>
+                    </h2>
+                    <p style="color: var(--text-muted);">Fresh ingredients, cooked to absolute perfection.</p>
+                </div>
+                <select id="categoryFilter" onchange="filterMenu()" style="width: auto; min-width: 200px;">
+                    <option value="all">🌐 All Categories</option>
+                    <option value="Burgers">🍔 Burgers</option>
+                    <option value="Pizza">🍕 Pizza</option>
+                    <option value="Salads">🥗 Salads</option>
+                    <option value="Sides">🍟 Sides</option>
+                </select>
+            </div>
+
+            <div id="menu-grid" class="menu-grid mt-2"></div>
+        </div>
+
+        <!-- 2. Cart Section -->
+        <div id="cart-section" class="dashboard-section" style="display: none;">
+            <h2
+                style="font-size: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-bottom: 20px;">
+                Shopping Cart
+            </h2>
+            <div id="cart-items" style="min-height: 200px; display: flex; flex-direction: column; gap: 10px;">
+                <p style="color: var(--text-muted); text-align: center; margin-top: 50px;">🛒 Your cart is waiting...
+                </p>
+            </div>
+
+            <div
+                style="border-top: 2px solid var(--border); padding-top: 20px; text-align: right; display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <h3 style="font-size: 1.5rem; color: var(--text-muted);">Total: <span id="cartTotal"
+                        style="color: var(--success); font-weight: 800; font-size: 2rem;">$0.00</span></h3>
+                <button class="btn-primary" onclick="checkout()"
+                    style="width: 250px; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    Secure Checkout ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Order History Section -->
+        <div id="orders-section" class="dashboard-section" style="display: none;">
+            <h2
+                style="font-size: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-bottom: 20px;">
+                Order Database
+            </h2>
+            <div id="orders-list">
+                <p class="text-center" style="color: var(--text-muted); margin-top: 50px;">Fetching encrypted order
+                    history...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/customer.js"></script>
+</body>
+
+</html>

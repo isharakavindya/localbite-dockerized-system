@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalBite - Join the Future</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav>
+        <h1><a href="/">🚀 LocalBite</a></h1>
+        <div><a href="/login" class="btn-secondary btn-sm">Already a member?</a></div>
+    </nav>
+
+    <div class="auth-container">
+        <h2>Create Account</h2>
+        <p class="text-center" style="color: var(--text-muted); margin-top: -15px; margin-bottom: 25px;">Join the most
+            advanced food platform today.</p>
+
+        <div id="alert-box" class="alert text-center"></div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name">Legal Name</label>
+                <input type="text" id="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+            </div>
+            <div class="form-group" style="margin-bottom: 30px;">
+                <label for="password">Secure Password (Min 6)</label>
+                <input type="password" id="password" required minlength="6" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary" style="font-size: 1.1rem; padding: 14px;">Register Profile
+                ➔</button>
+        </form>
+    </div>
+
+    <!-- Vanilla JS to handle auth -->
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

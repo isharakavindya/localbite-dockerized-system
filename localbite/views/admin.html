@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Terminal - LocalBite</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav style="border-bottom: 1px solid rgba(255, 94, 58, 0.4);">
+        <h1>🛡️ Admin Portal</h1>
+        <div>
+            <a href="#" onclick="showSection('manage-food')" style="color: var(--primary);">Data Management</a>
+            <a href="#" onclick="showSection('manage-orders')">Live Orders</a>
+            <a href="#" onclick="logout()" class="btn-sm"
+                style="border: 1px solid var(--error); color: var(--error);">Terminate Session</a>
+        </div>
+    </nav>
+
+    <div class="container mt-2">
+        <div id="alert-box" class="alert text-center"></div>
+
+        <!-- Section 1: Manage Food Items -->
+        <div id="manage-food" class="dashboard-section">
+            <div class="flex flex-wrap gap-2"
+                style="margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
+                <div>
+                    <h2 style="font-size: 2rem;">Menu Controller</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Modify or delete system inventory records.
+                    </p>
+                </div>
+                <button class="btn-primary" onclick="toggleAddForm()" style="width: auto; height: 45px;">
+                    + Inject New Record
+                </button>
+            </div>
+
+            <!-- Modern Form Box -->
+            <div id="add-food-form"
+                style="display: none; background: rgba(0,0,0,0.2); border: 1px dashed var(--primary); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+                <h3 style="color: var(--primary); margin-bottom: 20px; font-weight: 800;">/// CONFIGURE NEW ITEM ///
+                </h3>
+                <form onsubmit="addFood(event)">
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 250px;">
+                            <label>Designation Name</label>
+                            <input type="text" id="foodName" required placeholder="e.g. Quadruple Bypass Burger">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 250px;">
+                            <label>Category Tag</label>
+                            <select id="foodCategory" required>
+                                <option value="Burgers">Burgers</option>
+                                <option value="Pizza">Pizza</option>
+                                <option value="Salads">Salads</option>
+                                <option value="Sides">Sides</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price Value (USD)</label>
+                        <input type="number" step="0.01" id="foodPrice" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Detailed Metadata (Description)</label>
+                        <textarea id="foodDescription" rows="3" required
+                            placeholder="Explain this masterpiece."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Execute Write Command</button>
+                </form>
+            </div>
+
+            <!-- Modern Edit Form Box -->
+            <div id="edit-food-form"
+                style="display: none; background: rgba(0,0,0,0.2); border: 1px dashed var(--secondary); padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+                <h3 style="color: var(--secondary); margin-bottom: 20px; font-weight: 800;">/// MODIFY EXISTING ITEM ///
+                </h3>
+                <form onsubmit="submitEditFood(event)">
+                    <input type="hidden" id="editFoodId">
+                    <div class="flex gap-2" style="flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 250px;">
+                            <label>Designation Name</label>
+                            <input type="text" id="editFoodName" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 250px;">
+                            <label>Category Tag</label>
+                            <select id="editFoodCategory" required>
+                                <option value="Burgers">Burgers</option>
+                                <option value="Pizza">Pizza</option>
+                                <option value="Salads">Salads</option>
+                                <option value="Sides">Sides</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price Value (USD)</label>
+                        <input type="number" step="0.01" id="editFoodPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Detailed Metadata (Description)</label>
+                        <textarea id="editFoodDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn-primary"
+                            style="background: linear-gradient(135deg, var(--secondary), #e68a00);">Commit
+                            Revision</button>
+                        <button type="button" class="btn-secondary" onclick="cancelEdit()">Abort</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Stylish Admin Table Wrapper -->
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="80">UUID #</th>
+                            <th>Nomenclature</th>
+                            <th width="150">Classification</th>
+                            <th width="120">Value</th>
+                            <th width="150" class="text-center">Protocol</th>
+                        </tr>
+                    </thead>
+                    <tbody id="food-table-body">
+                        <!-- Populated via core JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 2: Manage Orders -->
+        <div id="manage-orders" class="dashboard-section" style="display: none;">
+            <div style="margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
+                <h2 style="font-size: 2rem;">Network Orders Tracker</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Monitor and advance status of all active
+                    transactions.</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="100">TXN #</th>
+                            <th>Customer Data</th>
+                            <th width="200">Timestamp</th>
+                            <th width="150">Revenue</th>
+                            <th width="150">Live Status</th>
+                            <th width="200">Override Switch</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body">
+                        <!-- Orders populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
