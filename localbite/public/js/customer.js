@@ -73,12 +73,25 @@ function renderMenu(items) {
 
 function filterMenu() {
     const category = document.getElementById('categoryFilter').value;
-    if (category === 'all') {
-        renderMenu(menuItems);
-    } else {
-        const filtered = menuItems.filter(item => item.category === category);
-        renderMenu(filtered);
+    const searchInput = document.getElementById('searchInput');
+    const searchQuery = searchInput ? searchInput.value.toLowerCase() : '';
+
+    let filtered = menuItems;
+
+    // Filter by Category
+    if (category !== 'all') {
+        filtered = filtered.filter(item => item.category === category);
     }
+
+    // Filter by Search Query
+    if (searchQuery) {
+        filtered = filtered.filter(item =>
+            item.name.toLowerCase().includes(searchQuery) ||
+            (item.description && item.description.toLowerCase().includes(searchQuery))
+        );
+    }
+
+    renderMenu(filtered);
 }
 
 function addToCart(foodId) {

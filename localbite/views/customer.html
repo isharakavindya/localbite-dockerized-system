@@ -34,13 +34,17 @@
                     </h2>
                     <p style="color: var(--text-muted);">Fresh ingredients, cooked to absolute perfection.</p>
                 </div>
-                <select id="categoryFilter" onchange="filterMenu()" style="width: auto; min-width: 200px;">
-                    <option value="all">🌐 All Categories</option>
-                    <option value="Burgers">🍔 Burgers</option>
-                    <option value="Pizza">🍕 Pizza</option>
-                    <option value="Salads">🥗 Salads</option>
-                    <option value="Sides">🍟 Sides</option>
-                </select>
+                <div class="flex gap-2" style="align-items: center;">
+                    <input type="text" id="searchInput" onkeyup="filterMenu()" placeholder="🔍 Search menu..."
+                        style="width: 230px; background: rgba(0,0,0,0.2);">
+                    <select id="categoryFilter" onchange="filterMenu()" style="width: auto; min-width: 180px;">
+                        <option value="all">🌐 All Categories</option>
+                        <option value="Burgers">🍔 Burgers</option>
+                        <option value="Pizza">🍕 Pizza</option>
+                        <option value="Salads">🥗 Salads</option>
+                        <option value="Sides">🍟 Sides</option>
+                    </select>
+                </div>
             </div>
 
             <div id="menu-grid" class="menu-grid mt-2"></div>
