@@ -59,14 +59,16 @@ function renderMenu(items) {
         const card = document.createElement('div');
         card.className = 'food-card';
         card.innerHTML = `
-            <div class="food-img">No Image Available</div> <!-- Simple placeholder since we don't have images setup -->
+            <div class="food-img">
+                ${item.image ? `<img src="/images/${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px 8px 0 0;">` : 'No Image Available'}
+            </div>
             <div class="food-info">
                 <h3>${item.name} <small style="color: grey; font-size: 14px;">(${item.category})</small></h3>
                 <p style="color: #666; font-size: 0.9rem;">${item.description}</p>
                 <div class="food-price">$${item.price.toFixed(2)}</div>
                 <button onclick="addToCart(${item.id})">Add to Cart</button>
-            </div>
-        `;
+            </div >
+            `;
         grid.appendChild(card);
     });
 }
@@ -144,7 +146,7 @@ function renderCart() {
         totalAmount += itemTotal;
 
         tr.innerHTML = `
-            <div>
+            < div >
                 <strong>${item.name}</strong> <br>
                 <small>$${item.price.toFixed(2)} x ${item.quantity}</small>
             </div>
@@ -220,13 +222,13 @@ async function loadOrders() {
                 const dateInfo = new Date(order.created_at).toLocaleString();
 
                 row.innerHTML = `
-                    <div class="flex" style="margin-bottom: 10px;">
+            < div class="flex" style = "margin-bottom: 10px;" >
                         <strong>Order #${order.id}</strong>
                         <span class="badge badge-${order.status}">${order.status.toUpperCase()}</span>
-                    </div>
+                    </div >
                     <p>Total Paid: $${order.total_amount}</p>
                     <p style="font-size: 12px; color: grey;">Ordered at: ${dateInfo}</p>
-                `;
+        `;
                 list.appendChild(row);
             });
         } else {

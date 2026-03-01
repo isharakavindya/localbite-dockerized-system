@@ -16,6 +16,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // We can also serve the views directory if we have raw HTML files there
 app.use('/views', express.static(path.join(__dirname, 'views')));
 
+// Handle favicon to prevent 404 console errors
+app.get('/favicon.ico', (req, res) => res.status(204).end());
+
 // Import Routes
 const authRoutes = require('./routes/authRoutes');
 const foodRoutes = require('./routes/foodRoutes');
