@@ -1,0 +1,22 @@
+# Assignment 2 - Security and Build Context Optmizations
+# Ignore all nested node_modules, ensuring linux rebuilds from scratch natively
+**/node_modules
+
+# Ignore local environment variable files (prevent secret hardcoding)
+**/.env
+**/.env.*
+
+# Ignore git history context to shrink build size
+.git
+.gitignore
+
+# General logs and OS temp files
+npm-debug.log
+*.log
+.DS_Store
+Thumbs.db
+
+# Documentation that shouldn't live in the container layer
+README.md
+Assignment2_Docker_Report.md
+Assignment*

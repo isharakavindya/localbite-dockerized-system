@@ -1,0 +1,23 @@
+app-1  | 
+app-1  | > localbite-food-ordering-platform@1.0.0 start
+app-1  | > node app.js
+app-1  | 
+app-1  | /app/node_modules/bindings/bindings.js:121
+app-1  |         throw e;
+app-1  |         ^
+app-1  | 
+app-1  | Error: /app/node_modules/sqlite3/build/Release/node_sqlite3.node: invalid ELF header
+app-1  |     at Module._extensions..node (node:internal/modules/cjs/loader:1661:18)
+app-1  |     at Module.load (node:internal/modules/cjs/loader:1266:32)
+app-1  |     at Module._load (node:internal/modules/cjs/loader:1091:12)
+app-1  |     at Module.require (node:internal/modules/cjs/loader:1289:19)
+app-1  |     at require (node:internal/modules/helpers:182:18)
+app-1  |     at bindings (/app/node_modules/bindings/bindings.js:112:48)
+app-1  |     at Object.<anonymous> (/app/node_modules/sqlite3/lib/sqlite3-binding.js:1:37)
+app-1  |     at Module._compile (node:internal/modules/cjs/loader:1521:14)
+app-1  |     at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+app-1  |     at Module.load (node:internal/modules/cjs/loader:1266:32) {
+app-1  |   code: 'ERR_DLOPEN_FAILED'
+app-1  | }
+app-1  | 
+app-1  | Node.js v20.20.0

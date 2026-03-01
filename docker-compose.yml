@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  app:
+    # Use the local Dockerfile for building the image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Specify the container name explicitly for easier management
+    container_name: localbite_app
+    # Map the container port 3000 to host port 3000
+    ports:
+      - "3000:3000"
+    # Externalised configurations via environment variables
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET:-super_secure_production_secret_default_fallback} # Override in production with .env file
+    # Volume mount to ensure data persistence for SQLite database
+    volumes:
+      - localbite_data:/app/database
+    # Custom network mapping
+    networks:
+      - localbite_network
+    # Resource limits to prevent resource contention
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5' # Limit to 0.5 CPU cores
+          memory: 512M # Limit memory to 512 Megabytes
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+    # Auto-restart policy for production reliability
+    restart: unless-stopped
+
+# Named volumes for state persistence
+volumes:
+  localbite_data:
+    name: localbite_data_volume
+
+# Custom networks for container connection isolation
+networks:
+  localbite_network:
+    name: localbite_custom_network
+    driver: bridge

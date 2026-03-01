@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS OrderItems (
 INSERT OR IGNORE INTO Users (email, name, password, role) VALUES (
     'admin@localbite.com', 
     'System Admin', 
-    '$2a$10$w82Eof7k17P6D9aU0GfRxe6wN0nF0fL/X/j5Kz.6.k2eFhV8/LtiG', 
+    '$2a$10$DaO7T0UmtcAY2f.Fib6gO.mm/lFNQK.HGtOKzM6sytIKYRKcp7TEr6', 
     'admin'
 );
 
